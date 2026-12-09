@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# -*- coding: utf-8 -*-
+# shellcheck shell=bash disable=SC2059
+#
+#  voidbr-welcome
+#  Mensagem de boas-vindas do terminal (chamada pelo ~/.bashrc), no
+#  idioma do usuário (gettext).
+#  Void Linux / VoidBR focused
+#  Created: ter 08 dez 2026 22:37:15 -04
+#  Altered: ter 08 dez 2026 22:37:15 -04
+#  Updated: ter 08 dez 2026 22:37:15 -04
+#
+#  Copyright (c) 2019-2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#  Copyright (c) 2019-2026, VoidBR Development Team <https://github.com/voidlinuxbr>
+#  All rights reserved.
+#
+#  Redistribution and use in source and binary forms, with or without
+#  modification, are permitted provided that the following conditions
+#  are met:
+#  1. Redistributions of source code must retain the above copyright
+#     notice, this list of conditions and the following disclaimer.
+#  2. Redistributions in binary form must reproduce the above copyright
+#     notice, this list of conditions and the following disclaimer in the
+#     documentation and/or other materials provided with the distribution.
+#
+#  THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#  IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#  INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#  NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.##############################################################################
+export TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN=voidbr-welcome
+# sem gettext instalado: devolve o texto original (pt_BR)
+type -P gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
+
+declare _VERSION_="0.01.00-20261208"
+
+if [[ -t 1 ]]; then
+	black=$'\e[1;30m' red=$'\e[1;31m' cyan=$'\e[1;36m' reset=$'\e[m'
+else
+	black="" red="" cyan="" reset=""
+fi
+
+# tempo ligado, de /proc/uptime
+sh_uptime() {
+	local s d h m
+	read -r s _ </proc/uptime
+	s=${s%%.*}
+	d=$((s / 86400)) h=$((s % 86400 / 3600)) m=$((s % 3600 / 60))
+	if ((d)); then
+		printf "$(gettext '%d d %d h %02d min')" "$d" "$h" "$m"
+	elif ((h)); then
+		printf "$(gettext '%d h %02d min')" "$h" "$m"
+	else
+		printf "$(gettext '%d min')" "$m"
+	fi
+}
+
+main() {
+	local distro load
+	local -a labels values
+	local i w max=0 pad
+
+	case "${1:-}" in
+	-V | --version)
+		printf 'voidbr-welcome v%s\n' "$_VERSION_"
+		return 0
+		;;
+	esac
+
+	distro="$(. /etc/os-release 2>/dev/null && printf '%s' "$PRETTY_NAME")"
+	load="$(awk '{print $1 ", " $2 ", " $3}' /proc/loadavg)"
+
+	printf "${cyan}$(gettext 'Este é o BASH %s - DISPLAY em %s')${reset}\n\n" \
+		"${red}${BASH_VERSION%.*}${cyan}" "${red}${DISPLAY:-N/A}${cyan}"
+	date
+	printf "$(gettext 'Bem-vindo de volta! Agora são %s')\n" "$(date +'%H:%M')"
+
+	labels=(
+		"$(gettext 'Distribuição')"
+		"$(gettext 'Carga do sistema')"
+		"$(gettext 'Tempo ligado')"
+		"$(gettext 'Usuário')"
+		"$(gettext 'Site da distro')"
+		"$(gettext 'Ambiente gráfico')"
+		"$(gettext 'Tipo de sessão')"
+	)
+	values=(
+		"$distro"
+		"$load"
+		"$(sh_uptime)"
+		"$(whoami) $(id)"
+		"https://voidbr.org - https://voidlinux.com.br"
+		"${XDG_CURRENT_DESKTOP:-$(gettext 'Não iniciado')}"
+		"${XDG_SESSION_TYPE:-$(gettext 'Não iniciada')}"
+	)
+
+	# alinha os ":" pela largura na tela (chinês/japonês ocupam 2 colunas por letra)
+	for i in "${!labels[@]}"; do
+		w=$(printf '%s' "${labels[i]}" | LC_ALL=C.UTF-8 wc -L)
+		((w > max)) && max=$w
+	done
+	for i in "${!labels[@]}"; do
+		w=$(printf '%s' "${labels[i]}" | LC_ALL=C.UTF-8 wc -L)
+		printf -v pad '%*s' $((max - w)) ''
+		printf '%s%s : %s%s%s\n' "${labels[i]}" "$pad" "$black" "${values[i]}" "$reset"
+	done
+}
+
+main "$@"
