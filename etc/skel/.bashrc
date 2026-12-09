@@ -19,23 +19,9 @@ BCyan='\e[1;36m'   # Cyan
 BWhite='\e[1;37m'  # White
 NC="\e[m"          # Color Reset
 
+# Boas-vindas no idioma do usuário: o texto fica no voidbr-welcome (traduzido)
 function Welcome() {
-	local timenow load distro
-
-	timenow="$(date +'%H:%M')"
-	load="$(awk '{print $1 ", " $2 ", " $3}' /proc/loadavg)"
-	distro="$(. /etc/os-release && printf '%s' "$PRETTY_NAME")"
-
-	echo -e "${BCyan}Este é o BASH ${BRed}${BASH_VERSION%.*}${BCyan} - DISPLAY em ${BRed}${DISPLAY:-N/A}${NC}\n"
-	date
-	printf 'Bem-vindo de volta! Agora são %s UTC\n' "$timenow"
-	printf "Distribuição      : ${BBlack}%s${NC}\n" "$distro"
-	printf "Carga do servidor : ${BBlack}%s${NC}\n" "$load"
-	printf "Tempo ligado      :${BBlack}%s${NC}\n" "$(uptime)"
-	printf "Usuário           : ${BBlack}%s %s${NC}\n" "$(whoami)" "$(id)"
-	printf "Site da distro    : ${BBlack}https://voidbr.org - https://voidlinux.com.br${NC}\n"
-	printf "Ambiente gráfico  : ${BBlack}%s${NC}\n" "${XDG_CURRENT_DESKTOP:-Não iniciado}"
-	printf "Tipo de sessão    : ${BBlack}%s${NC}\n" "${XDG_SESSION_TYPE:-Não iniciada}"
+	command -v voidbr-welcome >/dev/null 2>&1 && voidbr-welcome
 }
 export -f Welcome
 

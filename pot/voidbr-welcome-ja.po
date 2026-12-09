@@ -1,0 +1,71 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-welcome package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-welcome\n"
+"POT-Creation-Date: 2026-12-08 22:37-0400\n"
+"PO-Revision-Date: 2026-12-08 22:37-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-welcome:56
+msgid "%d d %d h %02d min"
+msgstr "%d日 %d時間 %02d分"
+
+#: usr/local/bin/voidbr-welcome:58
+msgid "%d h %02d min"
+msgstr "%d時間 %02d分"
+
+#: usr/local/bin/voidbr-welcome:60
+msgid "%d min"
+msgstr "%d分"
+
+#: usr/local/bin/voidbr-welcome:79
+msgid "Este é o BASH %s - DISPLAY em %s"
+msgstr "BASH %s - DISPLAY: %s"
+
+#: usr/local/bin/voidbr-welcome:82
+msgid "Bem-vindo de volta! Agora são %s"
+msgstr "おかえりなさい！現在 %s です"
+
+#: usr/local/bin/voidbr-welcome:85
+msgid "Distribuição"
+msgstr "ディストリビューション"
+
+#: usr/local/bin/voidbr-welcome:86
+msgid "Carga do sistema"
+msgstr "システム負荷"
+
+#: usr/local/bin/voidbr-welcome:87
+msgid "Tempo ligado"
+msgstr "稼働時間"
+
+#: usr/local/bin/voidbr-welcome:88
+msgid "Usuário"
+msgstr "ユーザー"
+
+#: usr/local/bin/voidbr-welcome:89
+msgid "Site da distro"
+msgstr "ディストリビューションのサイト"
+
+#: usr/local/bin/voidbr-welcome:90
+msgid "Ambiente gráfico"
+msgstr "デスクトップ環境"
+
+#: usr/local/bin/voidbr-welcome:91
+msgid "Tipo de sessão"
+msgstr "セッションの種類"
+
+#: usr/local/bin/voidbr-welcome:99
+msgid "Não iniciado"
+msgstr "未起動"
+
+#: usr/local/bin/voidbr-welcome:100
+msgid "Não iniciada"
+msgstr "未開始"
