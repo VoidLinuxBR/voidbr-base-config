@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VoidBR Live Desktop
+Comment=Places the VoidBR installer shortcut on the desktop (live ISO only)
+Exec=/usr/local/bin/voidbr-live-desktop
+NoDisplay=true
+X-GNOME-Autostart-Phase=Applications
+X-KDE-autostart-phase=2
