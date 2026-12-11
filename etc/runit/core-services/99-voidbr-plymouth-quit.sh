@@ -70,7 +70,8 @@ if [ -z "$dm" ]; then
 	return 0
 fi
 
-plymouth display-message --text="Iniciando a interface gráfica..." 2>/dev/null
+# voidbr_tr vem do /etc/runit/functions
+plymouth display-message --text="$(voidbr_tr 'Iniciando a interface gráfica...')" 2>/dev/null
 
 # segura o agetty-tty1 até o plymouth sair
 if _on agetty-tty1; then

@@ -1,0 +1,51 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-runit package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-runit\n"
+"POT-Creation-Date: 2026-12-11 05:57-0400\n"
+"PO-Revision-Date: 2026-12-11 05:57-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: none\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: etc/runit/1:9
+msgid "Bem-vindo ao VoidBR!"
+msgstr ""
+
+#: etc/runit/1:22
+msgid "Executando %s"
+msgstr ""
+
+#: etc/runit/1:26
+msgid "Inicialização completa, entrando no estágio 2..."
+msgstr ""
+
+#: etc/runit/functions:79
+msgid "Não é possível continuar devido aos erros acima, iniciando shell de emergência."
+msgstr ""
+
+#: etc/runit/functions:80
+msgid "Quando estiver pronto, digite exit para continuar a inicialização."
+msgstr ""
+
+#: etc/runit/functions:98
+msgid "Desativando os grupos de volumes LVM %s..."
+msgstr ""
+
+#: etc/runit/functions:106
+msgid "Desativando volumes criptografados..."
+msgstr ""
+
+#: etc/runit/functions:108
+msgid "Volume criptografado fechado: %s"
+msgstr ""
+
+#: etc/runit/core-services/99-voidbr-plymouth-quit.sh:74
+msgid "Iniciando a interface gráfica..."
+msgstr ""

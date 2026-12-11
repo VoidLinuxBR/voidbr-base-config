@@ -6,7 +6,7 @@ export PATH
 
 . /etc/runit/functions
 
-echo "${bright_yellow}Bem-vindo ao VoidBR! <https://voidbr.org>${rst}"
+echo "${bright_yellow}$(voidbr_tr 'Bem-vindo ao VoidBR!') <https://voidbr.org>${rst}"
 
 # Carrega configuração se existir
 if [ -r /etc/rc.conf ]; then
@@ -19,8 +19,8 @@ detect_container
 # Executa serviços principais (one-shot)
 for f in /etc/runit/core-services/*.sh; do
     [ -r "$f" ] || continue
-    msg "Executando $(basename "$f")"
+    msg "$(printf "$(voidbr_tr 'Executando %s')" "$(basename "$f")")"
     . "$f"
 done
 
-log_ok "Inicialização completa, entrando no estágio 2..."
+log_ok "$(voidbr_tr 'Inicialização completa, entrando no estágio 2...')"
