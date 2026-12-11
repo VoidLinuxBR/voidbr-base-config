@@ -27,6 +27,7 @@ depends=(
 	wget
 	nano
 	plymouth
+	gettext
 )
 backup=(/etc/ssh/sshd_config.d/10-custom.conf)
 

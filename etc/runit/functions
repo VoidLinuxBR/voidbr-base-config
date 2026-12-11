@@ -30,6 +30,27 @@ bright_magenta="\033[95m"
 bright_cyan="\033[96m"
 bright_white="\033[97m"
 
+# Tradução das mensagens do boot e do desligamento (domínio voidbr-runit).
+# Nos estágios 1 e 3 o LANG ainda não está no ambiente: lê o /etc/locale.conf
+# num subshell, sem mudar o idioma dos outros scripts. Em japonês, coreano e
+# chinês fica em inglês: o console e o splash não têm as letras desses idiomas.
+voidbr_tr() {
+	(
+		LANG= LANGUAGE=
+		[ -r /etc/locale.conf ] && . /etc/locale.conf
+		export LANG LANGUAGE TEXTDOMAINDIR=/usr/share/locale TEXTDOMAIN=voidbr-runit
+		unset LC_ALL LC_MESSAGES
+		case "${LANGUAGE:-$LANG}" in
+		ja* | ko* | zh*) export LANGUAGE=en ;;
+		esac
+		if command -v gettext >/dev/null 2>&1; then
+			gettext "$1"
+		else
+			printf '%s' "$1"
+		fi
+	)
+}
+
 msg() {
 	printf "[${bright_cyan}⛭]$*${rst}\n"
 }
@@ -55,8 +76,8 @@ msg_warn() {
 
 emergency_shell() {
 	echo
-	echo "Não é possível continuar devido aos erros acima, iniciando shell de emergência."
-	echo "Quando estiver pronto, digite exit para continuar a inicialização."
+	echo "$(voidbr_tr 'Não é possível continuar devido aos erros acima, iniciando shell de emergência.')"
+	echo "$(voidbr_tr 'Quando estiver pronto, digite exit para continuar a inicialização.')"
 	/bin/sh -l
 }
 
@@ -74,7 +95,7 @@ deactivate_vgs() {
 	if [ -x /sbin/vgchange -o -x /bin/vgchange ]; then
 		vgs=$(vgs | wc -l)
 		if [ $vgs -gt 0 ]; then
-			msg "Desativando os Grupos de Volumes LVM $_group..."
+			msg "$(printf "$(voidbr_tr 'Desativando os grupos de volumes LVM %s...')" "$_group")"
 			vgchange -an
 		fi
 	fi
@@ -82,9 +103,9 @@ deactivate_vgs() {
 
 deactivate_crypt() {
 	if [ -x /sbin/dmsetup -o -x /bin/dmsetup ]; then
-		msg "Desativando volumes criptografados"
+		msg "$(voidbr_tr 'Desativando volumes criptografados...')"
 		for v in $(dmsetup ls --target crypt --exec "dmsetup info -c --noheadings -o open,name"); do
-			[ ${v%%:*} = "0" ] && cryptsetup close ${v##*:} && msg "[crypt] successfully closed: ${v##*:}"
+			[ ${v%%:*} = "0" ] && cryptsetup close ${v##*:} && msg "$(printf "$(voidbr_tr 'Volume criptografado fechado: %s')" "${v##*:}")"
 		done
 		deactivate_vgs "Crypt"
 	fi

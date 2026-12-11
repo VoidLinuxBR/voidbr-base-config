@@ -1,0 +1,51 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-runit package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-runit\n"
+"POT-Creation-Date: 2026-12-11 05:57-0400\n"
+"PO-Revision-Date: 2026-12-11 05:57-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: etc/runit/1:9
+msgid "Bem-vindo ao VoidBR!"
+msgstr "VoidBR에 오신 것을 환영합니다!"
+
+#: etc/runit/1:22
+msgid "Executando %s"
+msgstr "%s 실행 중"
+
+#: etc/runit/1:26
+msgid "Inicialização completa, entrando no estágio 2..."
+msgstr "초기화 완료, 2단계로 진입하는 중..."
+
+#: etc/runit/functions:79
+msgid "Não é possível continuar devido aos erros acima, iniciando shell de emergência."
+msgstr "위의 오류로 인해 계속할 수 없어 응급 셸을 시작합니다."
+
+#: etc/runit/functions:80
+msgid "Quando estiver pronto, digite exit para continuar a inicialização."
+msgstr "준비되면 exit를 입력해 부팅을 계속하세요."
+
+#: etc/runit/functions:98
+msgid "Desativando os grupos de volumes LVM %s..."
+msgstr "LVM 볼륨 그룹 %s를 비활성화하는 중..."
+
+#: etc/runit/functions:106
+msgid "Desativando volumes criptografados..."
+msgstr "암호화된 볼륨을 비활성화하는 중..."
+
+#: etc/runit/functions:108
+msgid "Volume criptografado fechado: %s"
+msgstr "암호화된 볼륨을 닫았습니다: %s"
+
+#: etc/runit/core-services/99-voidbr-plymouth-quit.sh:74
+msgid "Iniciando a interface gráfica..."
+msgstr "그래픽 인터페이스를 시작하는 중..."
