@@ -27,7 +27,6 @@ fi
 
 #Create user-dirs
 xdg-user-dirs-update
-xdg-user-dirs-update --force
 
 ### Execute in LiveCD
 # Atalho do instalador na área de trabalho, na pasta do idioma da sessão

@@ -1,3 +1,11 @@
 [Desktop Entry]
+Type=Application
+Name=User folders update
+Comment=Update common folders names to match current locale
+Exec=xdg-user-dirs-gtk-update
+Terminal=false
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=GNOME;LXDE;Unity;XFCE;
 X-XFCE-Autostart-Override=true
-
+X-KDE-autostart-after=panel
