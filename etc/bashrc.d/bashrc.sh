@@ -645,7 +645,7 @@ gpull() {
 	sudo git config credential.helper store
 	#	git config pull.ff only
 	#	git pull
-	git pull --no-ff
+	git pull --no-ff --no-edit
 }
 
 gpush() {
